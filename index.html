@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Traffic Analyzer</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <!-- App layout wrapper container -->
+    <main class="app-shell">
+        
+        <!-- HEADER ROW: Dashboard branding -->
+        <header class="dashboard-header">
+            <h1>Network Traffic Analyzer</h1>
+            <p>Sniff packets from your network device and inspect traffic statistics in real time.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <!-- LEFT COLUMN: SYSTEM CONTROLS & MANAGEMENT -->
+            <div class="control-column">
+                
+                <!-- Manual Text Input sniffer box -->
+                <section class="panel hero">
+                    <h3>Manual Input Analysis</h3>
+                    <div class="control-group">
+                        <textarea id="trafficInput" placeholder="Example: TCP 192.168.1.10 10.0.0.5 443"></textarea>
+                    </div>
+                    <button id="analyzeBtn">Analyze Traffic</button>
+                    <p id="status" class="status"></p>
+                </section>
+
+                <!-- Hardware Device / Filter configurations -->
+                <section class="panel capture-panel">
+                    <h3>Interface Configuration</h3>
+                    
+                    <div class="capture-group">
+                        <label for="deviceSelect">Network Interface</label>
+                        <select id="deviceSelect"></select>
+                    </div>
+                    
+                    <div class="capture-group">
+                        <label for="filterInput">Capture Filter</label>
+                        <input id="filterInput" type="text" placeholder="Optional BPF filter, e.g. tcp or port 80" />
+                    </div>
+
+                    <div class="capture-actions">
+                        <button id="startCaptureBtn">Start Capture</button>
+                        <button id="stopCaptureBtn" hidden>Stop Capture</button>
+                    </div>
+                    
+                    <p id="captureStatus" class="status">Loading capture devices…</p>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: ANALYTICS & MONITORING -->
+            <div class="analytics-column">
+                
+                <!-- Analytics Metrics Area -->
+                <section class="panel results" id="resultsPanel" hidden>
+                    
+                    <!-- Stats Section moved to top of output for split glance visibility -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Packets</h3>
+                            <p id="totalPackets">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Unique Sources</h3>
+                            <p id="uniqueSources">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Unique Destinations</h3>
+                            <p id="uniqueDestinations">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Multi-lists -->
+                    <div class="sections">
+                        <div class="data-block">
+                            <h3>Protocols</h3>
+                            <ul id="protocolList"></ul>
+                        </div>
+                        <div class="data-block">
+                            <h3>Top Ports</h3>
+                            <ul id="portList"></ul>
+                        </div>
+                        <div class="data-block">
+                            <h3>Alerts</h3>
+                            <ul id="alertList"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stream Summary tracking output box -->
+                <section class="panel summary-panel">
+                    <h3>Packet Feed Activity</h3>
+                    <div class="capture-summary">
+                        <p class="summary-count">Captured packets: <strong id="captureCount">0</strong></p>
+                        <ul id="captureSample"></ul>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
